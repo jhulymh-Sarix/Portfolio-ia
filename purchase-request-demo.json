@@ -1,0 +1,947 @@
+{
+  "name": "Purchase request approval (demo)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Purchase request",
+        "formDescription": "Brindle Office Co. is a fictional company. Use made-up data only.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Your name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Area",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Operations"
+                  },
+                  {
+                    "option": "Marketing"
+                  },
+                  {
+                    "option": "Human Resources"
+                  },
+                  {
+                    "option": "Facilities"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Supplier"
+            },
+            {
+              "fieldLabel": "Item",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Amount in USD",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Why do you need it?",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {
+          "path": "purchase-request",
+          "buttonLabel": "Send request",
+          "appendAttribution": false
+        }
+      },
+      "id": "9baa04fb-3e2d-5358-9c26-1e25a2311d62",
+      "name": "Purchase request",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5d0f8a52-7a0e-4c0e-9f43-aa0000000001"
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "purchase_requests",
+        "columns": {
+          "column": [
+            {
+              "name": "request_id",
+              "type": "string"
+            },
+            {
+              "name": "requester",
+              "type": "string"
+            },
+            {
+              "name": "area",
+              "type": "string"
+            },
+            {
+              "name": "supplier",
+              "type": "string"
+            },
+            {
+              "name": "item",
+              "type": "string"
+            },
+            {
+              "name": "amount_usd",
+              "type": "number"
+            },
+            {
+              "name": "reason",
+              "type": "string"
+            },
+            {
+              "name": "budget_left_usd",
+              "type": "number"
+            },
+            {
+              "name": "over_budget",
+              "type": "boolean"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "note",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "3e3c8f8b-bf04-56c9-b3af-827e48e5b37a",
+      "name": "Prepare the log",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const f = $('Purchase request').first().json;\nconst clean = v => String(v ?? '').trim();\nconst amount = Number(f['Amount in USD']);\n\nconst request = {\n  request_id: 'PR-' + Date.now(),\n  requester: clean(f['Your name']),\n  area: clean(f['Area']),\n  supplier: clean(f['Supplier']),\n  item: clean(f['Item']),\n  amount_usd: Number.isFinite(amount) ? amount : 0,\n  reason: clean(f['Why do you need it?']),\n};\n\nconst missing = [];\nif (!request.supplier) missing.push('supplier');\nif (request.amount_usd <= 0) missing.push('an amount above 0');\nif (request.reason.length < 10) missing.push('a reason of at least 10 characters');\n\nreturn [{ json: { ...request, complete: missing.length === 0, missing: missing.join(', ') } }];"
+      },
+      "id": "9ffa17d9-ca1e-5734-95bd-63126f6bf147",
+      "name": "Check the request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.complete }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3704466f-ff2c-5fdd-a0a5-94883b2b8f73",
+      "name": "Is it complete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "purchase_requests"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "area",
+              "condition": "eq",
+              "keyValue": "={{ $json.area }}"
+            },
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "Approved"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "ca030d4b-fbf9-55d1-8c7c-a1e9472e86e4",
+      "name": "Find approved spending",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        -120
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Fictional budgets in USD. Facilities has none on purpose, to show what happens when a step fails.\nconst budgets = { 'Operations': 5000, 'Marketing': 3000, 'Human Resources': 2000 };\n\nconst request = $('Check the request').first().json;\nconst budget = budgets[request.area];\nif (budget === undefined) throw new Error(`No budget is set for ${request.area}`);\n\nconst spent = $input.all().reduce((sum, row) => sum + Number(row.json.amount_usd || 0), 0);\nconst left = budget - spent;\n\nreturn [{ json: { ...request, budget_left_usd: left, over_budget: request.amount_usd > left } }];"
+      },
+      "id": "b6267a90-c450-5901-a186-34741ba3899a",
+      "name": "Check the budget",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -120
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "page",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approve"
+                  },
+                  {
+                    "option": "Reject"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Comment",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "={{ $json.over_budget ? 'Over budget: your decision is needed' : 'Within budget: your decision is needed' }}",
+          "formDescription": "={{ $json.requester }} ({{ $json.area }}) asks for: {{ $json.item }}\nSupplier: {{ $json.supplier }}\nAmount: ${{ $json.amount_usd }}\nBudget left: ${{ $json.budget_left_usd }}\nReason: {{ $json.reason }}",
+          "buttonLabel": "Save decision"
+        }
+      },
+      "id": "3deaee1d-866c-5770-a313-d879ad5c7df3",
+      "name": "Manager decision",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        1320,
+        -220
+      ],
+      "webhookId": "5d0f8a52-7a0e-4c0e-9f43-aa0000000002"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "purchase_requests"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "request_id": "={{ $('Check the budget').item.json.request_id }}",
+            "requester": "={{ $('Check the budget').item.json.requester }}",
+            "area": "={{ $('Check the budget').item.json.area }}",
+            "supplier": "={{ $('Check the budget').item.json.supplier }}",
+            "item": "={{ $('Check the budget').item.json.item }}",
+            "amount_usd": "={{ $('Check the budget').item.json.amount_usd }}",
+            "reason": "={{ $('Check the budget').item.json.reason }}",
+            "budget_left_usd": "={{ $('Check the budget').item.json.budget_left_usd }}",
+            "over_budget": "={{ $('Check the budget').item.json.over_budget }}",
+            "status": "={{ $json.Decision === 'Approve' ? 'Approved' : 'Rejected' }}",
+            "note": "={{ $json.Comment || '' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "request_id",
+              "displayName": "request_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "requester",
+              "displayName": "requester",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "area",
+              "displayName": "area",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "supplier",
+              "displayName": "supplier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "item",
+              "displayName": "item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "amount_usd",
+              "displayName": "amount_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "budget_left_usd",
+              "displayName": "budget_left_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "over_budget",
+              "displayName": "over_budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "512a9302-2104-5542-aa04-12c8cdea55cf",
+      "name": "Log the decision",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "={{ $json.status }}: {{ $json.request_id }}",
+        "completionMessage": "={{ $json.item }}, ${{ $json.amount_usd }}. The decision is saved and the requester can see it here.",
+        "options": {}
+      },
+      "id": "07425e77-310f-5eb5-b237-b84c2e31de15",
+      "name": "Show the result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        1760,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "purchase_requests"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "request_id": "={{ $('Check the request').item.json.request_id }}",
+            "requester": "={{ $('Check the request').item.json.requester }}",
+            "area": "={{ $('Check the request').item.json.area }}",
+            "supplier": "={{ $('Check the request').item.json.supplier }}",
+            "item": "={{ $('Check the request').item.json.item }}",
+            "amount_usd": "={{ $('Check the request').item.json.amount_usd }}",
+            "reason": "={{ $('Check the request').item.json.reason }}",
+            "status": "Manual review",
+            "note": "={{ String($json.error?.message ?? $json.error ?? 'The budget check failed').replace(/ \\[line.*$/, '') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "request_id",
+              "displayName": "request_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "requester",
+              "displayName": "requester",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "area",
+              "displayName": "area",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "supplier",
+              "displayName": "supplier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "item",
+              "displayName": "item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "amount_usd",
+              "displayName": "amount_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "budget_left_usd",
+              "displayName": "budget_left_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "over_budget",
+              "displayName": "over_budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6663b3ba-8882-54db-9f0f-53ca486699f5",
+      "name": "Log for manual review",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Your request is saved for manual review",
+        "completionMessage": "={{ $json.request_id }}. {{ $json.note }}. Nothing was lost: a person will check it.",
+        "options": {}
+      },
+      "id": "b209dde0-5002-5c96-9747-6e489bc96762",
+      "name": "Explain the problem",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        1540,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "purchase_requests"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "request_id": "={{ $('Check the request').item.json.request_id }}",
+            "requester": "={{ $('Check the request').item.json.requester }}",
+            "area": "={{ $('Check the request').item.json.area }}",
+            "supplier": "={{ $('Check the request').item.json.supplier }}",
+            "item": "={{ $('Check the request').item.json.item }}",
+            "amount_usd": "={{ $('Check the request').item.json.amount_usd }}",
+            "reason": "={{ $('Check the request').item.json.reason }}",
+            "status": "Needs information",
+            "note": "=Missing: {{ $json.missing }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "request_id",
+              "displayName": "request_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "requester",
+              "displayName": "requester",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "area",
+              "displayName": "area",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "supplier",
+              "displayName": "supplier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "item",
+              "displayName": "item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "amount_usd",
+              "displayName": "amount_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "budget_left_usd",
+              "displayName": "budget_left_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "over_budget",
+              "displayName": "over_budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "09bff342-e73e-535a-86f7-9c0f440c52ee",
+      "name": "Log as incomplete",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "We need a bit more information",
+        "completionMessage": "=Please send the request again with: {{ $('Check the request').item.json.missing }}.",
+        "options": {}
+      },
+      "id": "bfd25821-a9ac-5d67-ba48-7e708c24a841",
+      "name": "Ask for what is missing",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Purchase request approval\nReplaces retyping, budget lookups and chasing approvals. The manager still makes the decision.\n\nFictional company and data.",
+        "height": 170,
+        "width": 640,
+        "color": 7
+      },
+      "id": "083b7f4f-ffa1-5cd1-a237-c64ab4421557",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### People decide\nThe manager sees the amount, the budget left and the reason on one page.",
+        "height": 150,
+        "width": 640,
+        "color": 4
+      },
+      "id": "df104720-21c7-5bc0-a27d-173df64066f1",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### If the budget check fails\nThe request is logged for manual review. Try it with the Facilities area.",
+        "height": 150,
+        "width": 480,
+        "color": 3
+      },
+      "id": "58a538ad-c5b9-5be3-adfb-a83b281e4602",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Purchase request": {
+      "main": [
+        [
+          {
+            "node": "Prepare the log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare the log": {
+      "main": [
+        [
+          {
+            "node": "Check the request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the request": {
+      "main": [
+        [
+          {
+            "node": "Is it complete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it complete?": {
+      "main": [
+        [
+          {
+            "node": "Find approved spending",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log as incomplete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find approved spending": {
+      "main": [
+        [
+          {
+            "node": "Check the budget",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the budget": {
+      "main": [
+        [
+          {
+            "node": "Manager decision",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log for manual review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manager decision": {
+      "main": [
+        [
+          {
+            "node": "Log the decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log the decision": {
+      "main": [
+        [
+          {
+            "node": "Show the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log for manual review": {
+      "main": [
+        [
+          {
+            "node": "Explain the problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log as incomplete": {
+      "main": [
+        [
+          {
+            "node": "Ask for what is missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

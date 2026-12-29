@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio de Jhuliana Hernandez</title>
+<meta name="claude:search" content="Portafolio personal de Jhuliana Hernandez, que mejora procesos con integración y automatización. Muestra un proceso de compras interactivo con antes y después, su método en cuatro pasos, resultados en operaciones, un caso de control de calidad para agentes de IA en clínicas, una demo de solicitudes de compra en preparación, herramientas, certificados y contacto. Coral, blanco y azul intenso.">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0c14);--ink:light-dark(#2e0f1c,#ffeeea);--gum:light-dark(#ff9f97,#7a2c3b);--soft:light-dark(#ffe6e2,#34151f);--card:light-dark(#fff,#2a1019);--blue:light-dark(#1b3fe0,#a9b9ff);--on:light-dark(#fff,#160a2e);--line:light-dark(#e9c4be,#5c2c38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:23px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--gum);padding-top:18px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(28px,5vw,60px)}
+nav b{font:700 19px Gabarito,sans-serif;margin-right:auto}nav a{padding:10px 0;font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.top p{margin:20px 0 26px;font-size:19px}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.chat{background:var(--card);border-radius:28px;padding:18px;box-shadow:14px 14px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
+.chat header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tabs{display:flex;background:var(--soft);border-radius:22px;padding:3px}
+.tabs button{border:0;background:none;color:var(--ink);font:600 15px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:20px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.msg{width:fit-content;max-width:84%;padding:10px 14px;border-radius:18px;margin:0 0 9px;background:var(--soft);line-height:1.4}
+.msg.me{margin-left:auto;background:var(--gum)}.msg.hit{outline:3px solid var(--blue);outline-offset:1px}
+.note{background:var(--blue);color:var(--on);border-radius:16px;padding:13px 16px;margin-top:14px;line-height:1.4}
+.small{font-size:14px;margin-top:12px}
+@media(max-width:680px){.top{grid-template-columns:minmax(0,1fr)}nav b{width:100%}}
+</style>
+<div class="band hero"><div class="in">
+<nav aria-label="Principal"><b>Jhuliana Hernandez</b><a href="#work">Proyectos</a><a href="#background">Experiencia</a><a href="#contact">Contacto</a><a href="index.html" lang="en">English</a></nav>
+<div class="top">
+<div>
+<h1>Mejoro procesos con integración y automatización</h1>
+<p>Analizo cómo se mueve el trabajo, conecto las herramientas y automatizo las tareas repetitivas. Tengo unos 10 años en operaciones, formación en odontología y práctica con n8n, Go High Level y WhatsApp Business.</p>
+<div class="acts"><a class="btn main" href="#work">Ver mis proyectos</a><a class="btn" href="#contact">Escríbeme</a></div>
+<p class="small">Vivo en Colombia y trabajo en remoto. Español e inglés nativos.</p>
+</div>
+<div class="chat">
+<header><h3>Aprobar una compra</h3><div class="tabs"><button id="p0" aria-pressed="true">Antes</button><button id="p1" aria-pressed="false">Después</button></div></header>
+<div aria-live="polite">
+<div id="v0"><ol class="fl"><li>Llega una solicitud por correo</li><li>Alguien la copia en una hoja de cálculo<span>A mano</span></li><li>Alguien revisa el presupuesto<span>A mano</span></li><li>Alguien persigue la aprobación<span>A mano</span></li><li>Alguien le avisa a quien la pidió<span>A mano</span></li></ol><div class="note"><b>Cuatro pasos manuales.</b> Cada uno se puede demorar, olvidar o copiar mal.</div></div>
+<div id="v1" hidden><ol class="fl auto"><li>Llega por formulario o correo</li><li>Se extraen y registran los datos<span>Automático</span></li><li>Se revisa el presupuesto<span>Automático</span></li><li>Le llega al jefe que debe aprobar<span>Automático</span></li><li>Se avisa a quien la pidió<span>Automático</span></li></ol><div class="note"><b>Un solo proceso conectado.</b> Las personas deciden. El sistema se encarga de los pasos alrededor.</div></div>
+</div>
+<p class="small">Proceso ilustrativo de una empresa ficticia.</p>
+</div>
+</div></div></div>
+
+<style>
+.top .small{font-size:14px;margin:14px 0 0}
+.fl{list-style:none;margin:0;padding:0}.fl li{display:flex;gap:12px;justify-content:space-between;align-items:center;min-height:46px;padding:7px 0;border-bottom:1px solid var(--line);line-height:1.3}
+.fl span{flex:none;font-size:14px;font-weight:600;padding:3px 11px;border-radius:14px;background:var(--gum)}.fl.auto span{background:var(--blue);color:var(--on)}
+.how h2{margin-bottom:34px}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:52px}.case .lead{margin-bottom:0}.case .chat{background:var(--soft);box-shadow:none}.case .tabs,.case .msg{background:var(--card)}.case .msg.me{background:var(--gum)}
+@media(max-width:680px){.case{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how"><div class="in">
+<h2>Así mejoro un proceso</h2>
+<ol class="steps">
+<li><h3>Entenderlo</h3><p>Seguir el trabajo de principio a fin y ubicar demoras, tareas repetidas y entregas que fallan.</p></li>
+<li><h3>Conectarlo</h3><p>Unir mensajes, CRM, agendas y otras herramientas para que cada dato se escriba una sola vez.</p></li>
+<li><h3>Automatizarlo</h3><p>Construir los pasos repetitivos en n8n o Go High Level, y usar IA donde hay que entender lenguaje.</p></li>
+<li><h3>Comprobarlo</h3><p>Probar casos reales, documentar el proceso, capacitar al equipo y seguir revisando las fallas.</p></li>
+</ol>
+</div></section>
+
+<style>
+.res{background:var(--blue);color:var(--on)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:32px 0 48px}
+.nums b{display:block;font:700 clamp(46px,6vw,68px)/1 Gabarito,system-ui,sans-serif;margin-bottom:10px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid color-mix(in srgb,var(--on) 45%,transparent);padding-top:28px}.more p{margin-top:8px}
+@media(max-width:820px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band res"><div class="in">
+<h2>Resultados mejorando procesos</h2>
+<div class="nums">
+<p><b>15 %</b>más eficiencia departamental, como gerente de proyectos en una empresa de lápidas</p>
+<p><b>10 %</b>de ahorro anual al que contribuí con mejores presupuestos en ese cargo</p>
+<p><b>15 %</b>menos costos con mejor manejo de inventario, como subdirectora</p>
+<p><b>20</b>personas a cargo, como máximo, en operación diaria, capacitación y casos difíciles</p>
+</div>
+<div class="more">
+<div><h3>Pruebas de agendamiento</h3><p>Pruebo citas, cancelaciones y reprogramaciones de principio a fin, y sigo las fallas de agenda hasta que se corrigen.</p></div>
+<div><h3>Atención de incidentes</h3><p>Investigo problemas del agente y de sus integraciones en uso real, y valido cada corrección.</p></div>
+<div><h3>Documentación y capacitación</h3><p>Documento los flujos automatizados y capacito al personal que los usa cada día.</p></div>
+</div>
+</div></section>
+
+<style>
+.lead{margin:18px 0 36px;font-size:19px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.steps li{border-top:4px solid var(--blue);padding-top:14px}.steps p{margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.log{margin-top:52px}.st{font-weight:600;color:var(--blue)}
+.role{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.role p{margin-top:8px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps,.role{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0 3px 6em}td::before{content:attr(data-l);float:left;width:5.6em;margin-left:-6em;font-weight:600}}
+</style>
+<section class="band" id="work"><div class="in">
+<div class="case"><div>
+<h2>Caso: un proceso de calidad para mensajes automatizados en clínicas</h2>
+<p class="lead">Automatizar es solo la mitad del trabajo: un agente de IA puede sonar muy seguro y aun así agendar el día equivocado. Diseñé un proceso de calidad para un agente de WhatsApp en uso real en clínicas: las fallas se encuentran, se explican y se vuelven a revisar después de corregirlas.</p>
+</div>
+<div class="chat">
+<header><h3>Chat de ejemplo</h3><div class="tabs"><button id="t0" aria-pressed="true">Falla</button><button id="t1" aria-pressed="false">Nueva prueba</button></div></header>
+<div id="msgs" aria-live="polite">
+<div class="msg me">Hola, ¿puedo agendar una limpieza este fin de semana?</div>
+<div class="msg hit">¡Claro! Tengo el domingo a las 10:00. ¿La agendo?</div>
+<div class="note"><b>Falla detectada.</b> La clínica cierra los domingos. El agente ofreció una hora sin revisar el horario de atención.</div>
+</div>
+<p class="small">Clínica y conversación ficticias.</p>
+</div>
+</div>
+<ol class="steps">
+<li><h3>Leer chats reales</h3><p>Revisar las conversaciones en busca de respuestas erradas, solicitudes sin atender y errores de agenda.</p></li>
+<li><h3>Registrar cada falla</h3><p>Anotar gravedad, causa y estado, y separar los problemas nuevos de los ya conocidos.</p></li>
+<li><h3>Corregir la causa</h3><p>Ajustar el prompt, la regla de negocio, la agenda o la integración que la produjo.</p></li>
+<li><h3>Verificar y vigilar</h3><p>Dar una corrección por verificada solo cuando un chat real la confirma. Marcarla si vuelve a aparecer.</p></li>
+</ol>
+<div class="log"><h3>Así se ve un registro de fallas</h3>
+<table><thead><tr><th>Falla</th><th>Gravedad</th><th>Causa</th><th>Estado</th></tr></thead><tbody>
+<tr><td data-l="Falla">Ofrece una cita en domingo</td><td data-l="Gravedad">Alta</td><td data-l="Causa">No revisó el horario</td><td data-l="Estado" class="st">Verificada en chat</td></tr>
+<tr><td data-l="Falla">Cancela, pero el espacio sigue ocupado</td><td data-l="Gravedad">Alta</td><td data-l="Causa">La agenda no se actualizó y nadie recibió aviso</td><td data-l="Estado" class="st">Corregida, falta verla en chat</td></tr>
+<tr><td data-l="Falla">Pide el nombre del paciente dos veces</td><td data-l="Gravedad">Baja</td><td data-l="Causa">No leyó el contacto guardado</td><td data-l="Estado" class="st">Volvió, reabierta</td></tr>
+</tbody></table>
+<p class="small">Ejemplos ilustrativos de una clínica dental ficticia. Esta página no contiene datos de clientes ni de pacientes.</p></div>
+<div class="role"><div><h3>Mi papel</h3><p>Diseñé y lideré el proceso. Lo construí con asistentes de programación con IA y con aportes del equipo.</p></div><div><h3>Por qué importa</h3><p>En una clínica, una respuesta errada puede costarle la cita a alguien. Un registro compartido muestra qué está fallando, qué se corrigió y qué falta comprobar.</p></div></div>
+</div></section>
+
+<style>
+.demo{background:var(--soft)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.flow li{background:var(--card);border-radius:18px;padding:18px 16px;line-height:1.4}.flow b{display:block;font:700 19px/1.15 Gabarito,sans-serif;margin-bottom:6px}
+.flow li:last-child{background:var(--blue);color:var(--on)}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band demo"><div class="in">
+<h2>Próximo proyecto: solicitudes de compra automatizadas, del correo a la aprobación</h2>
+<p class="lead">En preparación. Una demo en n8n para una empresa ficticia, con solicitudes y proveedores inventados. Conecta formularios, correo, IA y una hoja de cálculo. Este es el flujo previsto.</p>
+<ol class="flow">
+<li><b>Llega la solicitud</b>Un formulario o correo inicia el proceso por medio de un webhook.</li>
+<li><b>La IA la lee</b>Extrae proveedor, monto y motivo, y revisa si falta algo.</li>
+<li><b>Se revisa el presupuesto</b>n8n compara el monto con lo que le queda a esa área.</li>
+<li><b>El jefe decide</b>La persona indicada aprueba o rechaza, y el registro se actualiza.</li>
+<li><b>Si algo falla</b>El equipo recibe una alerta y la solicitud no se pierde.</li>
+</ol>
+</div></section>
+
+<style>
+.bg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:30px 0 48px}.bg p{margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.two ul{margin:12px 0 0;padding:0;list-style:none}.two li{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.bg,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="background"><div class="in">
+<h2>Experiencia en operaciones, formación clínica y práctica en automatización</h2>
+<div class="bg">
+<div><h3>Operaciones</h3><p>Unos 10 años en gestión de proyectos, hotelería, selección de personal y liderazgo de equipos.</p></div>
+<div><h3>Odontología</h3><p>Título en Odontología de la Universidad Rómulo Gallegos, Venezuela. Entiendo cómo preguntan, se preocupan y deciden los pacientes.</p></div>
+<div><h3>Automatización con IA</h3><p>Desde mayo de 2026 construyo y corrijo flujos en n8n y Go High Level para mensajes y citas de clínicas.</p></div>
+</div>
+<div class="two">
+<div><h3>Herramientas</h3><ul><li>n8n y Go High Level</li><li>WhatsApp Business y HubSpot</li><li>GitHub</li><li>Claude Code, Codex y ChatGPT</li></ul></div>
+<div><h3>Formación destacada</h3><ul><li>n8n Academy: APIs and Connected Workflows</li><li>n8n Academy: AI, Testing, and Best Practices</li><li>Claude Academy: Introduction to evals</li><li>HubSpot Academy: Marketing Hub Software</li></ul></div>
+</div>
+</div></section>
+
+<style>.end{background:var(--gum)}.end p{margin:16px 0 24px;font-size:19px}.end .mail{overflow-wrap:anywhere;font-weight:600}</style>
+<footer class="band end" id="contact"><div class="in">
+<h2>¿Tienes un proceso con demasiado trabajo manual?</h2>
+<p>Estoy disponible para trabajos remotos y proyectos por contrato. Escríbeme en español o inglés a <a class="mail" href="mailto:jhuly.mh@gmail.com">jhuly.mh@gmail.com</a></p>
+<div class="acts"><button class="btn main" id="copy">Copiar correo</button><a class="btn" href="https://www.linkedin.com/in/jhuliana-hernandez-0420823a/">Perfil de LinkedIn</a></div>
+</div></footer>
+<script>
+{
+const first=document.getElementById('msgs').innerHTML;
+const second='<div class="msg me">Hola, ¿puedo agendar una limpieza este fin de semana?</div><div class="msg">El domingo cerramos, pero tengo el sábado a las 9:30 o a las 11:00. ¿Cuál te queda mejor?</div><div class="note"><b>Corrección verificada.</b> Ahora el agente revisa el horario antes de ofrecer una hora.</div>';
+const t=[document.getElementById('t0'),document.getElementById('t1')];
+t.forEach((b,i)=>b.addEventListener('click',()=>{t.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));document.getElementById('msgs').innerHTML=i?second:first}));
+const q=[0,1].map(i=>document.getElementById('p'+i));
+q.forEach((b,i)=>b.addEventListener('click',()=>q.forEach((x,j)=>{x.setAttribute('aria-pressed',i===j);document.getElementById('v'+j).hidden=i!==j})));
+const c=document.getElementById('copy');
+c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('jhuly.mh@gmail.com');c.textContent='Correo copiado'}catch{c.textContent='Selecciona el correo de arriba'}setTimeout(()=>c.textContent='Copiar correo',2500)});
+}
+</script>
+</body>
+</html>

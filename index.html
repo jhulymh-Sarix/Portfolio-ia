@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jhuliana Hernandez portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Jhuliana Hernandez, who improves processes through integration and automation. Shows an interactive before-and-after purchase request process, her four-step method, operations results, a quality control case for clinic AI agents, a planned purchase request demo, tools, certificates and contact links. Coral, white and bright blue.">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0c14);--ink:light-dark(#2e0f1c,#ffeeea);--gum:light-dark(#ff9f97,#7a2c3b);--soft:light-dark(#ffe6e2,#34151f);--card:light-dark(#fff,#2a1019);--blue:light-dark(#1b3fe0,#a9b9ff);--on:light-dark(#fff,#160a2e);--line:light-dark(#e9c4be,#5c2c38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:23px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--gum);padding-top:18px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(28px,5vw,60px)}
+nav b{font:700 19px Gabarito,sans-serif;margin-right:auto}nav a{padding:10px 0;font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.top p{margin:20px 0 26px;font-size:19px}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.chat{background:var(--card);border-radius:28px;padding:18px;box-shadow:14px 14px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
+.chat header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tabs{display:flex;background:var(--soft);border-radius:22px;padding:3px}
+.tabs button{border:0;background:none;color:var(--ink);font:600 15px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:20px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.msg{width:fit-content;max-width:84%;padding:10px 14px;border-radius:18px;margin:0 0 9px;background:var(--soft);line-height:1.4}
+.msg.me{margin-left:auto;background:var(--gum)}.msg.hit{outline:3px solid var(--blue);outline-offset:1px}
+.note{background:var(--blue);color:var(--on);border-radius:16px;padding:13px 16px;margin-top:14px;line-height:1.4}
+.small{font-size:14px;margin-top:12px}
+@media(max-width:680px){.top{grid-template-columns:minmax(0,1fr)}nav b{width:100%}}
+</style>
+<div class="band hero"><div class="in">
+<nav aria-label="Main"><b>Jhuliana Hernandez</b><a href="#work">Work</a><a href="#background">Background</a><a href="#contact">Contact</a><a href="es.html" lang="es">Español</a></nav>
+<div class="top">
+<div>
+<h1>I improve processes with integration and automation</h1>
+<p>I map how work moves, connect the tools behind it and automate the repetitive steps. I bring about 10 years in operations, a dentistry degree and hands-on work with n8n, Go High Level and WhatsApp Business.</p>
+<div class="acts"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+<p class="small">Based in Colombia, working remotely. Native English and Spanish.</p>
+</div>
+<div class="chat">
+<header><h3>Approving a purchase request</h3><div class="tabs"><button id="p0" aria-pressed="true">Before</button><button id="p1" aria-pressed="false">After</button></div></header>
+<div aria-live="polite">
+<div id="v0"><ol class="fl"><li>A request arrives by email</li><li>Someone retypes it into a spreadsheet<span>By hand</span></li><li>Someone checks the budget<span>By hand</span></li><li>Someone chases the approval<span>By hand</span></li><li>Someone updates the requester<span>By hand</span></li></ol><div class="note"><b>Four manual steps.</b> Each one can be delayed, forgotten or copied wrong.</div></div>
+<div id="v1" hidden><ol class="fl auto"><li>A request arrives by form or email</li><li>Details are extracted and logged<span>Automatic</span></li><li>The budget is checked<span>Automatic</span></li><li>The right manager gets the approval<span>Automatic</span></li><li>The requester is notified<span>Automatic</span></li></ol><div class="note"><b>One connected process.</b> People make the decision. The system handles the steps around it.</div></div>
+</div>
+<p class="small">Illustrative process for a fictional company.</p>
+</div>
+</div></div></div>
+
+<style>
+.top .small{font-size:14px;margin:14px 0 0}
+.fl{list-style:none;margin:0;padding:0}.fl li{display:flex;gap:12px;justify-content:space-between;align-items:center;min-height:46px;padding:7px 0;border-bottom:1px solid var(--line);line-height:1.3}
+.fl span{flex:none;font-size:14px;font-weight:600;padding:3px 11px;border-radius:14px;background:var(--gum)}.fl.auto span{background:var(--blue);color:var(--on)}
+.how h2{margin-bottom:34px}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:52px}.case .lead{margin-bottom:0}.case .chat{background:var(--soft);box-shadow:none}.case .tabs,.case .msg{background:var(--card)}.case .msg.me{background:var(--gum)}
+@media(max-width:680px){.case{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how"><div class="in">
+<h2>How I improve a process</h2>
+<ol class="steps">
+<li><h3>Map it</h3><p>Follow the work from start to finish and find the delays, repeated tasks and handoffs that fail.</p></li>
+<li><h3>Connect it</h3><p>Link messages, CRM, calendars and other tools so information is entered once.</p></li>
+<li><h3>Automate it</h3><p>Build the repetitive steps in n8n or Go High Level, and use AI where language is involved.</p></li>
+<li><h3>Prove it</h3><p>Test real scenarios, document the process, train the team and keep checking for failures.</p></li>
+</ol>
+</div></section>
+
+<style>
+.res{background:var(--blue);color:var(--on)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:32px 0 48px}
+.nums b{display:block;font:700 clamp(46px,6vw,68px)/1 Gabarito,system-ui,sans-serif;margin-bottom:10px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid color-mix(in srgb,var(--on) 45%,transparent);padding-top:28px}.more p{margin-top:8px}
+@media(max-width:820px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band res"><div class="in">
+<h2>Results from improving processes</h2>
+<div class="nums">
+<p><b>15%</b>higher departmental efficiency, as project manager at a memorial company</p>
+<p><b>10%</b>annual savings I contributed to through better budgeting in that role</p>
+<p><b>15%</b>lower costs through better inventory management, as assistant director</p>
+<p><b>20</b>people led, at most, across daily operations, training and escalations</p>
+</div>
+<div class="more">
+<div><h3>Booking tests</h3><p>I test booking, cancellation and rescheduling from start to finish, and follow calendar failures until they are fixed.</p></div>
+<div><h3>Incident response</h3><p>I investigate agent and integration problems in production, then validate each fix.</p></div>
+<div><h3>Documentation and training</h3><p>I document automated workflows and train the staff who use them every day.</p></div>
+</div>
+</div></section>
+
+<style>
+.lead{margin:18px 0 36px;font-size:19px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.steps li{border-top:4px solid var(--blue);padding-top:14px}.steps p{margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.log{margin-top:52px}.st{font-weight:600;color:var(--blue)}
+.role{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.role p{margin-top:8px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps,.role{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0 3px 6em}td::before{content:attr(data-l);float:left;width:5.6em;margin-left:-6em;font-weight:600}}
+</style>
+<section class="band" id="work"><div class="in">
+<div class="case"><div>
+<h2>Case study: a quality process for automated clinic messaging</h2>
+<p class="lead">Automating a process is only half the job: an AI agent can sound confident and still book the wrong day. I designed a quality process for a live WhatsApp agent used by clinics, so failures are found, explained and checked again after the fix.</p>
+</div>
+<div class="chat">
+<header><h3>Sample clinic chat</h3><div class="tabs"><button id="t0" aria-pressed="true">Failure</button><button id="t1" aria-pressed="false">Retest</button></div></header>
+<div id="msgs" aria-live="polite">
+<div class="msg me">Hi, can I book a cleaning this weekend?</div>
+<div class="msg hit">Of course! I have Sunday at 10:00. Shall I book it?</div>
+<div class="note"><b>Failure caught.</b> The clinic is closed on Sundays. The agent offered a time without checking opening hours.</div>
+</div>
+<p class="small">Fictional clinic and conversation.</p>
+</div>
+</div>
+<ol class="steps">
+<li><h3>Read real chats</h3><p>Review conversations for wrong answers, missed requests and booking errors.</p></li>
+<li><h3>Log each failure</h3><p>Record severity, cause and status, and keep new issues separate from known ones.</p></li>
+<li><h3>Fix the cause</h3><p>Correct the prompt, business rule, calendar or integration that produced it.</p></li>
+<li><h3>Verify and watch</h3><p>Count a fix as verified only after a real chat confirms it. Flag it if it returns.</p></li>
+</ol>
+<div class="log"><h3>What a failure log looks like</h3>
+<table><thead><tr><th>Failure</th><th>Severity</th><th>Cause</th><th>Status</th></tr></thead><tbody>
+<tr><td data-l="Failure">Offers a Sunday appointment</td><td data-l="Severity">High</td><td data-l="Cause">Opening hours not checked</td><td data-l="Status" class="st">Verified in chat</td></tr>
+<tr><td data-l="Failure">Cancels, but the slot stays blocked</td><td data-l="Severity">High</td><td data-l="Cause">Calendar update failed silently</td><td data-l="Status" class="st">Fixed, awaiting chat</td></tr>
+<tr><td data-l="Failure">Asks for the patient's name twice</td><td data-l="Severity">Low</td><td data-l="Cause">Saved contact not read</td><td data-l="Status" class="st">Came back, reopened</td></tr>
+</tbody></table>
+<p class="small">Illustrative entries for a fictional dental clinic. No client or patient data appears on this page.</p></div>
+<div class="role"><div><h3>My role</h3><p>I designed and led the process, using AI coding assistants to build it and working with input from the team.</p></div><div><h3>Why it matters</h3><p>In a clinic, a wrong answer can cost someone an appointment. A shared log shows what is broken, what is fixed and what still needs proof.</p></div></div>
+</div></section>
+
+<style>
+.demo{background:var(--soft)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.flow li{background:var(--card);border-radius:18px;padding:18px 16px;line-height:1.4}.flow b{display:block;font:700 19px/1.15 Gabarito,sans-serif;margin-bottom:6px}
+.flow li:last-child{background:var(--blue);color:var(--on)}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band demo"><div class="in">
+<h2>Next build: automated purchase requests, from email to approval</h2>
+<p class="lead">In progress. An n8n demo for a fictional company, using made-up requests and suppliers. It connects forms, email, AI and a spreadsheet. This is the planned flow.</p>
+<ol class="flow">
+<li><b>Request arrives</b>A form or email starts the process through a webhook.</li>
+<li><b>AI reads it</b>Supplier, amount and reason are extracted and checked for gaps.</li>
+<li><b>Budget is checked</b>n8n compares the amount with the budget left for that area.</li>
+<li><b>Manager decides</b>The right person approves or rejects, and the record is updated.</li>
+<li><b>If anything fails</b>The team gets an alert and the request is never lost.</li>
+</ol>
+</div></section>
+
+<style>
+.bg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:30px 0 48px}.bg p{margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.two ul{margin:12px 0 0;padding:0;list-style:none}.two li{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.bg,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="background"><div class="in">
+<h2>Operations experience, clinical training, hands-on automation</h2>
+<div class="bg">
+<div><h3>Operations</h3><p>About 10 years across project management, hospitality, recruiting and team leadership.</p></div>
+<div><h3>Dentistry</h3><p>Degree in Dentistry from Universidad Rómulo Gallegos, Venezuela. I understand how patients ask, worry and decide.</p></div>
+<div><h3>AI automation</h3><p>Since May 2026, building and troubleshooting n8n and Go High Level workflows for clinic messaging and scheduling.</p></div>
+</div>
+<div class="two">
+<div><h3>Tools</h3><ul><li>n8n and Go High Level</li><li>WhatsApp Business and HubSpot</li><li>GitHub</li><li>Claude Code, Codex and ChatGPT</li></ul></div>
+<div><h3>Selected training</h3><ul><li>n8n Academy: APIs and Connected Workflows</li><li>n8n Academy: AI, Testing, and Best Practices</li><li>Claude Academy: Introduction to evals</li><li>HubSpot Academy: Marketing Hub Software</li></ul></div>
+</div>
+</div></section>
+
+<style>.end{background:var(--gum)}.end p{margin:16px 0 24px;font-size:19px}.end .mail{overflow-wrap:anywhere;font-weight:600}</style>
+<footer class="band end" id="contact"><div class="in">
+<h2>Have a process that takes too much manual work?</h2>
+<p>I'm open to remote roles and contract projects. Write to me in English or Spanish at <a class="mail" href="mailto:jhuly.mh@gmail.com">jhuly.mh@gmail.com</a></p>
+<div class="acts"><button class="btn main" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/jhuliana-hernandez-0420823a/">LinkedIn profile</a></div>
+</div></footer>
+<script>
+{
+const first=document.getElementById('msgs').innerHTML;
+const second='<div class="msg me">Hi, can I book a cleaning this weekend?</div><div class="msg">We\'re closed on Sunday, but I have Saturday at 9:30 or 11:00. Which works better?</div><div class="note"><b>Fix verified.</b> The agent now checks opening hours before it offers a time.</div>';
+const t=[document.getElementById('t0'),document.getElementById('t1')];
+t.forEach((b,i)=>b.addEventListener('click',()=>{t.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));document.getElementById('msgs').innerHTML=i?second:first}));
+const q=[0,1].map(i=>document.getElementById('p'+i));
+q.forEach((b,i)=>b.addEventListener('click',()=>q.forEach((x,j)=>{x.setAttribute('aria-pressed',i===j);document.getElementById('v'+j).hidden=i!==j})));
+const c=document.getElementById('copy');
+c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('jhuly.mh@gmail.com');c.textContent='Email copied'}catch{c.textContent='Select the address above'}setTimeout(()=>c.textContent='Copy email',2500)});
+}
+</script>
+</body>
+</html>

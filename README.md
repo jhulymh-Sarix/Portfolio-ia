@@ -55,3 +55,7 @@ El video original supera el limite del cargador web de archivos. Se conserva sin
 Revision de PDF e imagenes por contenido; HTML leido y referencias locales comprobadas. Videos clasificados por metadatos y muestreo visual; el audio no fue auditado. Las fechas de impresion y las fechas visibles de algunos certificados n8n difieren; se conserva el documento original.
 
 Publicacion de todos los archivos autorizada por la titular el 29 de diciembre de 2026. No se otorga una licencia general sobre certificados, marcas ni materiales de terceros.
+
+## Demostraciones de automatizacion
+
+- [Purchase request approval (demo) - n8n: ver grabacion en Loom](https://www.loom.com/share/e5d4f7cf6e574cadbc10e0462375bc1e)

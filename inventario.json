@@ -110,61 +110,7 @@
       "sha256": "968e2ea829f28329c9c283ff58983b13fb284ba4fc4dd6ab62242f9f75f022bf",
       "almacenamiento": "git",
       "url": "https://github.com/jhulymh-Sarix/Portfolio-ia/blob/main/es.html"
-    },
-    {
-      "original": "Clínica de IA  Empresarial.pdf",
-      "ruta": "proyectos/clinica-ia-empresarial/propuesta-camara-comercio-cucuta.pdf",
-      "categoria": "Propuesta comercial",
-      "titulo": "Clinica de IA Empresarial",
-      "notas": "Propuesta de 5 paginas para Camara de Comercio de Cucuta; piloto propuesto, no evidencia de ejecucion.",
-      "bytes": 2002621,
-      "sha256": "8064ac68355925b5360df9cf8ef17c3a9382cd076da3744320836a682144b5d9",
-      "almacenamiento": "git",
-      "url": "https://github.com/jhulymh-Sarix/Portfolio-ia/blob/main/proyectos/clinica-ia-empresarial/propuesta-camara-comercio-cucuta.pdf"
-    },
-    {
-      "original": "Clínica de IA Empresarial el video.mp4",
-      "ruta": "proyectos/clinica-ia-empresarial/clinica-ia-empresarial-version-1.mp4",
-      "categoria": "Video de propuesta",
-      "titulo": "Clinica de IA Empresarial - version 1",
-      "notas": "34.005 segundos, 1280x720, audio presente; revision visual por muestreo, audio no auditado.",
-      "bytes": 19712108,
-      "sha256": "02c06316d173c02117073ca6693f958850eb654124eb60082f053bf9a9a74755",
-      "almacenamiento": "git",
-      "url": "https://github.com/jhulymh-Sarix/Portfolio-ia/blob/main/proyectos/clinica-ia-empresarial/clinica-ia-empresarial-version-1.mp4"
-    },
-    {
-      "original": "Clínica de IA Empresarial el video 2.mp4",
-      "ruta": "proyectos/clinica-ia-empresarial/clinica-ia-empresarial-version-2.mp4",
-      "categoria": "Video de propuesta",
-      "titulo": "Clinica de IA Empresarial - version 2",
-      "notas": "34.005 segundos, 1280x720, audio presente; similar visualmente a v1, SHA-256 diferente; no se supone que sustituya a v1.",
-      "bytes": 19718673,
-      "sha256": "bbeabc048f25fdc545bb7b79c58915e17e8e1632f126f8da07e4b8b802db818e",
-      "almacenamiento": "git",
-      "url": "https://github.com/jhulymh-Sarix/Portfolio-ia/blob/main/proyectos/clinica-ia-empresarial/clinica-ia-empresarial-version-2.mp4"
-    },
-    {
-      "original": "Propuesta_La_Esperanza (1).pdf",
-      "ruta": "proyectos/la-esperanza/propuesta-produccion-lapidas-ia.pdf",
-      "categoria": "Propuesta comercial",
-      "titulo": "La Esperanza - Produccion propia de lapidas",
-      "notas": "Propuesta ejecutiva no vinculante de 6 paginas; suministro de equipo/piedra e implementacion de diseno con IA. Incluye estimaciones, no resultados.",
-      "bytes": 2983612,
-      "sha256": "8c9542c8d7bb70d622317dc1a4a0201a6c7f09eed07c42c7f040dc3eff80433a",
-      "almacenamiento": "git",
-      "url": "https://github.com/jhulymh-Sarix/Portfolio-ia/blob/main/proyectos/la-esperanza/propuesta-produccion-lapidas-ia.pdf"
-    },
-    {
-      "original": "Lápidas propias para La Esperanza el video_1.mp4",
-      "ruta": "proyectos/la-esperanza/la-esperanza-produccion-lapidas-ia.mp4",
-      "categoria": "Video de propuesta",
-      "titulo": "La Esperanza - Video explicativo",
-      "notas": "42.005 segundos, 1280x720; revision visual por muestreo, audio no auditado. Original de 26335369 bytes: supera carga web de 25 MiB; publicar como adjunto de release sin alterar.",
-      "bytes": 26335369,
-      "sha256": "cdfcbb76006134e997275aa5eaf276ce0a3b268eb70ce43eecdeb3759f3fa931",
-      "almacenamiento": "release",
-      "url": "https://github.com/jhulymh-Sarix/Portfolio-ia/releases/download/materiales-2026-12-29/la-esperanza-produccion-lapidas-ia.mp4"
     }
-  ]
+  ],
+  "alcance": "Archivos de la importación inicial que se conservan. Las huellas y tamaños describen los originales importados, no revisiones posteriores."
 }
